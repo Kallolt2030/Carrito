@@ -1,0 +1,7 @@
+{
+  "name": "Carrito",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
