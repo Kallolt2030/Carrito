@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
 
 import {
   IonHeader,
@@ -42,11 +43,18 @@ export class HomePage {
   // Coloca aquí la MAC de tu ESP32
   direccionESP32 = "E8:6B:EA:D0:BC:DA";
 
-  constructor() { }
+  constructor(private androidPermissions: AndroidPermissions) { }
 
   conectar() {
 
+  this.androidPermissions.requestPermissions([
+    'android.permission.BLUETOOTH_CONNECT',
+    'android.permission.BLUETOOTH_SCAN',
+    'android.permission.ACCESS_FINE_LOCATION'
+  ]).then(() => {
+
     bluetoothSerial.connect(
+
       this.direccionESP32,
 
       () => {
@@ -61,7 +69,13 @@ export class HomePage {
 
     );
 
-  }
+  }).catch(() => {
+
+    alert("No se concedieron los permisos");
+
+  });
+
+}
 
   enviar(dato: string) {
 
