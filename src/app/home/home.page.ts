@@ -1,12 +1,98 @@
 import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular/standalone';
+import { CommonModule } from '@angular/common';
+
+import {
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonContent,
+  IonButton,
+  IonCard,
+  IonCardHeader,
+  IonCardTitle,
+  IonCardContent,
+  IonText
+} from '@ionic/angular/standalone';
+
+declare var bluetoothSerial: any;
 
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent],
+  standalone: true,
+  imports: [
+    CommonModule,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonButton,
+    IonCard,
+    IonCardHeader,
+    IonCardTitle,
+    IonCardContent,
+    IonText
+  ]
 })
 export class HomePage {
-  constructor() {}
+
+  conectado = false;
+
+  // Coloca aquí la MAC de tu ESP32
+  direccionESP32 = "E8:6B:EA:D0:BC:DA";
+
+  constructor() { }
+
+  conectar() {
+
+    bluetoothSerial.connect(
+      this.direccionESP32,
+
+      () => {
+        this.conectado = true;
+        alert("ESP32 conectado");
+      },
+
+      (error: any) => {
+        console.log(error);
+        alert("No se pudo conectar");
+      }
+
+    );
+
+  }
+
+  enviar(dato: string) {
+
+    bluetoothSerial.write(
+      dato,
+
+      () => {
+        console.log("Enviado:", dato);
+      },
+
+      (error: any) => {
+        console.log(error);
+        alert("Error al enviar");
+      }
+
+    );
+
+  }
+
+  desconectar() {
+
+    bluetoothSerial.disconnect(
+      () => {
+        this.conectado = false;
+        alert("Desconectado");
+      },
+      (error: any) => {
+        console.log(error);
+      }
+    );
+
+  }
+
 }
